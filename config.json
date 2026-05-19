@@ -413,8 +413,122 @@
       "id": "fasano-las-piedras",
       "name": "Fasano Las Piedras",
       "logo": "assets/brands/fasano-las-piedras.png",
-      "available": false,
-      "categories": []
+      "available": true,
+      "categories": [
+        {
+          "id": "fotos",
+          "label": "Fotos",
+          "icon": "camera",
+          "type": "submenu",
+          "items": [
+            {
+              "id": "beach-club",
+              "label": "Beach Club",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/fotos/beach-club/01.png",
+                "assets/content/fasano-las-piedras/fotos/beach-club/02.png"
+              ]
+            },
+            {
+              "id": "hotel",
+              "label": "Hotel",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/fotos/hotel/01.png",
+                "assets/content/fasano-las-piedras/fotos/hotel/02.png",
+                "assets/content/fasano-las-piedras/fotos/hotel/03.png"
+              ]
+            },
+            {
+              "id": "kids",
+              "label": "Kids",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/fotos/kids/01.png",
+                "assets/content/fasano-las-piedras/fotos/kids/02.png"
+              ]
+            },
+            {
+              "id": "lounge",
+              "label": "Lounge",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/fotos/lounge/01.png",
+                "assets/content/fasano-las-piedras/fotos/lounge/02.png",
+                "assets/content/fasano-las-piedras/fotos/lounge/03.png",
+                "assets/content/fasano-las-piedras/fotos/lounge/04.png"
+              ]
+            },
+            {
+              "id": "spa",
+              "label": "Spa",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/fotos/spa/01.png",
+                "assets/content/fasano-las-piedras/fotos/spa/02.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/fasano-las-piedras/master-plan/01.png"
+          ]
+        },
+        {
+          "id": "perspectivas",
+          "label": "Perspectivas",
+          "icon": "cube",
+          "type": "submenu",
+          "items": [
+            {
+              "id": "country-residences",
+              "label": "Country Residences",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/perspectivas/country-residences/01.png",
+                "assets/content/fasano-las-piedras/perspectivas/country-residences/02.png"
+              ]
+            },
+            {
+              "id": "farm-houses",
+              "label": "Farm Houses",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/perspectivas/farm-houses/01.png",
+                "assets/content/fasano-las-piedras/perspectivas/farm-houses/02.png",
+                "assets/content/fasano-las-piedras/perspectivas/farm-houses/03.png",
+                "assets/content/fasano-las-piedras/perspectivas/farm-houses/04.png"
+              ]
+            },
+            {
+              "id": "golf-villas",
+              "label": "Golf Villas",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/perspectivas/golf-villas/01.png",
+                "assets/content/fasano-las-piedras/perspectivas/golf-villas/02.png",
+                "assets/content/fasano-las-piedras/perspectivas/golf-villas/03.png"
+              ]
+            },
+            {
+              "id": "polo-houses",
+              "label": "Polo Houses",
+              "type": "gallery",
+              "assets": [
+                "assets/content/fasano-las-piedras/perspectivas/polo-houses/01.png",
+                "assets/content/fasano-las-piedras/perspectivas/polo-houses/02.png",
+                "assets/content/fasano-las-piedras/perspectivas/polo-houses/03.png"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "fasano-sardegna",
