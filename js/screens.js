@@ -16,7 +16,7 @@
   'use strict';
 
   const JHSF = (window.JHSF = window.JHSF || {});
-  const { el, mountSVG, clamp, log } = JHSF.util;
+  const { el, mountSVG, mountImage, mountBrandAsset, clamp, log } = JHSF.util;
   const SVGNS = 'http://www.w3.org/2000/svg';
 
   /* ── helpers ─────────────────────────────────────────────────── */
@@ -116,7 +116,9 @@
      ══════════════════════════════════════════════════════════════ */
   function renderSplash() {
     return screenEl('splash', [
-      el('div.splash__wordmark', {}, 'JHSF'),
+      el('div.splash__wordmark', {}, [
+        el('img.splash__wordmark-img', { src: 'assets/icons/JHSF.png', alt: 'JHSF', draggable: 'false' }),
+      ]),
       el('footer.footer-rule.footer-rule--on-mocha.footer-rule--center', {}, [
         el('div.footer-rule__line'),
         actionBox('INÍCIO', 'start', 'mocha'),
@@ -165,7 +167,9 @@
 
     const scr = screenEl('main', [
       el('header.menu-header.menu-header--mocha', {}, [
-        el('div.menu-header__wordmark', {}, 'JHSF'),
+        el('div.menu-header__wordmark', {}, [
+          el('img.menu-header__wordmark-img', { src: 'assets/icons/JHSF.png', alt: 'JHSF', draggable: 'false' }),
+        ]),
         el('div.menu-header__rule'),
       ]),
       el('div.brand-grid', {}, [
@@ -178,7 +182,7 @@
     queueMicrotask(() => {
       scr.querySelectorAll('[data-logo-src]').forEach((m) => {
         const src = m.getAttribute('data-logo-src');
-        if (src) mountSVG(m, src);
+        if (src) mountBrandAsset(m, src);
       });
     });
 
@@ -221,7 +225,7 @@
     queueMicrotask(() => {
       scr.querySelectorAll('[data-logo-src]').forEach((m) => {
         const src = m.getAttribute('data-logo-src');
-        if (src) mountSVG(m, src);
+        if (src) mountBrandAsset(m, src);
       });
     });
 
@@ -273,10 +277,10 @@
 
     queueMicrotask(() => {
       const logo = scr.querySelector('.split-rail__logo[data-logo-src]');
-      if (logo) mountSVG(logo, logo.getAttribute('data-logo-src'));
+      if (logo) mountBrandAsset(logo, logo.getAttribute('data-logo-src'));
       scr.querySelectorAll('.cat-tile__icon[data-icon]').forEach((m) => {
         const ic = m.getAttribute('data-icon');
-        if (ic) mountSVG(m, `assets/icons/${ic}.svg`);
+        if (ic) mountImage(m, `assets/icons/${ic}.png`, ic);
       });
     });
 
@@ -318,7 +322,7 @@
 
     queueMicrotask(() => {
       const logo = scr.querySelector('.split-rail__logo[data-logo-src]');
-      if (logo) mountSVG(logo, logo.getAttribute('data-logo-src'));
+      if (logo) mountBrandAsset(logo, logo.getAttribute('data-logo-src'));
     });
 
     return scr;
@@ -399,7 +403,7 @@
 
     queueMicrotask(() => {
       const logo = scr.querySelector('.split-rail__logo[data-logo-src]');
-      if (logo) mountSVG(logo, logo.getAttribute('data-logo-src'));
+      if (logo) mountBrandAsset(logo, logo.getAttribute('data-logo-src'));
       show(idx);
     });
 

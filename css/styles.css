@@ -6,6 +6,43 @@
    hairlines, voltar); there is no global header/footer.
    ─────────────────────────────────────────────────────────────── */
 
+/* ═══ Fonts: Berthold Akzidenz Grotesk (project-local OTF) ════════ */
+@font-face {
+  font-family: 'Akzidenz Grotesk';
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url('fonts/akzidenz/akzidenz-light.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Akzidenz Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/akzidenz/akzidenz-regular.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Akzidenz Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('fonts/akzidenz/akzidenz-medium.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Akzidenz Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('fonts/akzidenz/akzidenz-bold.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Akzidenz Grotesk';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url('fonts/akzidenz/akzidenz-extra-bold.otf') format('opentype');
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
@@ -74,7 +111,8 @@ body[data-kiosk] * { cursor: none !important; }
 
 /* ═══ Shared components ═════════════════════════════════════════════
    Footer hairline with action box anchored to the right (or centered).
-   Used by every screen.
+   Used by every screen. The 100px footer area keeps the line + box well
+   above the bottom edge (~50px) — comfortable tap target on the totem.
    ════════════════════════════════════════════════════════════════ */
 .footer-rule {
   position: relative;
@@ -90,9 +128,10 @@ body[data-kiosk] * { cursor: none !important; }
   left: var(--jhsf-pad);
   right: var(--jhsf-pad);
   top: 50%;
-  height: 1px;
+  height: 2px;
   background: var(--jhsf-line);
   pointer-events: none;
+  transform: translateY(-50%);
 }
 .footer-rule--on-cream .footer-rule__line { background: var(--jhsf-line-dark); }
 
@@ -111,14 +150,15 @@ body[data-kiosk] * { cursor: none !important; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 96px;
-  height: 30px;
-  padding: 0 18px;
+  min-width: 120px;
+  height: 40px;
+  padding: 0 24px;
   font-family: var(--jhsf-font-label);
-  font-size: 11px;
+  font-weight: var(--jhsf-w-regular);
+  font-size: 12px;
   letter-spacing: var(--jhsf-track-label);
   text-transform: uppercase;
-  border: 1px solid currentColor;
+  border: 2px solid currentColor;
   transition: opacity var(--jhsf-press) var(--jhsf-ease),
               transform var(--jhsf-press) var(--jhsf-ease);
 }
@@ -129,7 +169,8 @@ body[data-kiosk] * { cursor: none !important; }
 /* ── Category header bar (`| CATEGORIA`) at top of split-main */
 .cat-header {
   flex: 0 0 auto;
-  height: 40px;
+  height: 48px;
+  margin: 28px 32px 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -137,7 +178,7 @@ body[data-kiosk] * { cursor: none !important; }
   background: var(--jhsf-mocha);
   color: var(--jhsf-on-mocha);
   font-family: var(--jhsf-font-label);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: var(--jhsf-track-label);
 }
 .cat-header__pipe  { opacity: 0.85; font-weight: var(--jhsf-w-regular); }
@@ -162,7 +203,8 @@ body[data-kiosk] * { cursor: none !important; }
   align-items: center;
   justify-content: center;
 }
-.split-rail__logo svg { width: 100%; height: auto; }
+.split-rail__logo svg,
+.split-rail__logo img { width: 100%; height: auto; max-height: 240px; object-fit: contain; }
 
 .split-main {
   position: absolute;
@@ -198,11 +240,13 @@ body[data-kiosk] * { cursor: none !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--jhsf-font-display);
-  font-weight: 800;
-  font-size: 220px;
-  letter-spacing: 0;
-  color: var(--jhsf-cream);
+}
+.splash__wordmark-img {
+  width: auto;
+  height: auto;
+  max-width: 560px;
+  max-height: 200px;
+  object-fit: contain;
 }
 
 /* ═══ main-menu ═══════════════════════════════════════════════════
@@ -223,15 +267,18 @@ body[data-kiosk] * { cursor: none !important; }
   gap: 24px;
 }
 .menu-header__wordmark {
-  font-family: var(--jhsf-font-display);
-  font-weight: 800;
-  font-size: 56px;
-  letter-spacing: 0;
-  color: var(--jhsf-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-header__wordmark-img {
+  width: auto;
+  height: 60px;
+  object-fit: contain;
 }
 .menu-header__rule {
   width: calc(100% - var(--jhsf-pad) * 2);
-  height: 1px;
+  height: 2px;
   background: var(--jhsf-line);
 }
 
@@ -275,7 +322,8 @@ body[data-kiosk] * { cursor: none !important; }
   align-items: center;
   justify-content: center;
 }
-.brand-logo__mark svg { width: 100%; height: auto; max-height: 110px; }
+.brand-logo__mark svg,
+.brand-logo__mark img { width: 100%; height: auto; max-height: 110px; object-fit: contain; }
 
 /* ═══ clubs-hub ═══════════════════════════════════════════════════
    Top: JHSF CLUBS wordmark/logo + hairline.
@@ -301,10 +349,11 @@ body[data-kiosk] * { cursor: none !important; }
   justify-content: center;
   color: var(--jhsf-cream);
 }
-.clubs-hub__wordmark svg { width: 100%; height: auto; }
+.clubs-hub__wordmark svg,
+.clubs-hub__wordmark img { width: 100%; height: auto; object-fit: contain; }
 .clubs-hub__rule {
   width: calc(100% - var(--jhsf-pad) * 2);
-  height: 1px;
+  height: 2px;
   background: var(--jhsf-line);
 }
 .club-hub__body {
@@ -334,7 +383,8 @@ body[data-kiosk] * { cursor: none !important; }
 }
 .club-hub__logo:active { opacity: 0.7; transform: scale(0.97); }
 .club-hub__mark { width: 100%; display: flex; align-items: center; justify-content: center; }
-.club-hub__mark svg { width: 100%; height: auto; max-height: 200px; }
+.club-hub__mark svg,
+.club-hub__mark img { width: 100%; height: auto; max-height: 200px; object-fit: contain; }
 
 /* ═══ brand-home ═══════════════════════════════════════════════════
    Split 25/75 with brand logo on the rail and a horizontal row of
@@ -349,38 +399,50 @@ body[data-kiosk] * { cursor: none !important; }
   align-items: center;
   justify-content: center;
   gap: 48px;
-  padding: 0 64px;
+  /* padding-top compensates for the footer on the cream side that the
+     mocha rail doesn't have — keeps the icon center aligned with the
+     rail logo's vertical center. */
+  padding: var(--jhsf-rule-h) 64px 0;
 }
+/* Cat-tile: the icon BOX is the tile (140×140 — same as the rail logo's
+   vertical band). The label is an absolutely-positioned decoration that
+   hangs below without affecting the tile's flex centering, so the icon
+   center stays aligned with the rail logo's vertical center. */
 .cat-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 4px;
+  position: relative;
+  width: 140px;
+  height: 140px;
   color: var(--jhsf-on-cream);
+  background: transparent;
   transition: opacity var(--jhsf-press) var(--jhsf-ease),
               transform var(--jhsf-press) var(--jhsf-ease);
 }
 .cat-tile:active { opacity: 0.7; transform: scale(0.97); }
 .cat-tile__icon {
-  width: 140px;
-  height: 140px;
-  border: 1px solid currentColor;
+  width: 100%;
+  height: 100%;
+  border: 2px solid currentColor;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--jhsf-on-cream);
 }
-.cat-tile__icon svg {
-  width: 64px;
-  height: 64px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.5;
+.cat-tile__icon img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
 }
+/* Legacy SVG fallback (kept in case any icon stays as SVG) */
+.cat-tile__icon svg { width: 64px; height: 64px; stroke: currentColor; fill: none; stroke-width: 2; }
+.cat-tile__icon svg *[stroke] { stroke-width: 2; }
 .cat-tile__label {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   font-family: var(--jhsf-font-label);
-  font-size: 11px;
+  font-weight: var(--jhsf-w-regular);
+  font-size: 12px;
   letter-spacing: var(--jhsf-track-label);
   text-transform: uppercase;
   color: var(--jhsf-on-cream);
@@ -407,7 +469,10 @@ body[data-kiosk] * { cursor: none !important; }
   gap: 28px 48px;
   align-content: center;
   justify-items: stretch;
-  padding: 24px 64px;
+  /* asymmetric padding: extra 24px on top compensates for the footer
+     below (which doesn't exist on the rail side), so the pill block
+     centers on the same y as the rail logo. */
+  padding: 48px 64px 24px;
 }
 /* 5 items → 2×2 + 1 centered below (spans both cols, half width) */
 .pill-grid--five .pill-tile:nth-child(5) {
@@ -420,14 +485,15 @@ body[data-kiosk] * { cursor: none !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
+  height: 64px;
   padding: 0 24px;
   font-family: var(--jhsf-font-label);
-  font-size: 11px;
+  font-weight: var(--jhsf-w-regular);
+  font-size: 12px;
   letter-spacing: var(--jhsf-track-label);
   text-transform: uppercase;
   color: var(--jhsf-on-cream);
-  border: 1px solid currentColor;
+  border: 2px solid currentColor;
   transition: opacity var(--jhsf-press) var(--jhsf-ease),
               transform var(--jhsf-press) var(--jhsf-ease);
 }
@@ -440,7 +506,10 @@ body[data-kiosk] * { cursor: none !important; }
   align-items: center;
   justify-content: center;
   gap: 24px;
-  padding: 24px 32px;
+  /* asymmetric padding: extra 60px on top compensates for the footer +
+     counter row below (which don't exist on the rail side), so the
+     media frame centers on the same y as the rail logo. */
+  padding: 84px 32px 24px;
 }
 .media-frame {
   position: relative;
@@ -448,7 +517,8 @@ body[data-kiosk] * { cursor: none !important; }
   max-width: 1100px;
   height: 100%;
   max-height: 620px;
-  background: var(--jhsf-media-bg);
+  background: transparent;        /* was black — no more black bars when image
+                                     aspect doesn't match the frame */
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -482,7 +552,8 @@ body[data-kiosk] * { cursor: none !important; }
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  color: var(--jhsf-on-black);
+  color: var(--jhsf-on-cream);
+  opacity: 0.55;
 }
 .media-placeholder__mark {
   font-family: var(--jhsf-font-display);

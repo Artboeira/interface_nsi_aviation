@@ -62,6 +62,25 @@
     if (markup) mount.innerHTML = markup;
   }
 
+  /** Inject a raster image (PNG/JPG) as an <img> inside `mount`. */
+  function mountImage(mount, url, alt = '') {
+    if (!mount || !url) return;
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = alt;
+    img.draggable = false;
+    mount.innerHTML = '';
+    mount.appendChild(img);
+  }
+
+  /** Mount a brand asset — auto-detects SVG vs raster by extension. */
+  function mountBrandAsset(mount, url, alt = '') {
+    if (!mount || !url) return;
+    const isSvg = /\.svg($|\?)/i.test(url);
+    if (isSvg) return mountSVG(mount, url);
+    return mountImage(mount, url, alt);
+  }
+
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /** Coalesce rapid calls (used for resize / idle bookkeeping). */
@@ -74,5 +93,5 @@
 
   function log(tag, ...rest) { console.log(`%c[${tag}]`, 'color:#8A7547', ...rest); }
 
-  JHSF.util = { $, $$, el, fetchJSON, fetchSVG, mountSVG, sleep, debounce, clamp, log };
+  JHSF.util = { $, $$, el, fetchJSON, fetchSVG, mountSVG, mountImage, mountBrandAsset, sleep, debounce, clamp, log };
 })();

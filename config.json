@@ -4,7 +4,7 @@
     {
       "id": "estates",
       "name": "Boa Vista Estates",
-      "logo": "assets/brands/estates.svg",
+      "logo": "assets/brands/estates.png",
       "available": true,
       "categories": [
         {
@@ -109,7 +109,7 @@
     {
       "id": "santa-helena",
       "name": "Fazenda Santa Helena",
-      "logo": "assets/brands/santa-helena.svg",
+      "logo": "assets/brands/santa-helena.png",
       "available": true,
       "categories": [
         {
@@ -183,7 +183,7 @@
     {
       "id": "reserva-cidade-jardim",
       "name": "Reserva Cidade Jardim",
-      "logo": "assets/brands/reserva-cidade-jardim.svg",
+      "logo": "assets/brands/reserva-cidade-jardim.png",
       "available": true,
       "categories": [
         {
@@ -302,7 +302,7 @@
     {
       "id": "surf-club-residences",
       "name": "SP Surf Club Residences",
-      "logo": "assets/brands/surf-club-residences.svg",
+      "logo": "assets/brands/surf-club-residences.png",
       "available": true,
       "categories": [
         {
@@ -412,14 +412,14 @@
     {
       "id": "fasano-las-piedras",
       "name": "Fasano Las Piedras",
-      "logo": "assets/brands/fasano-las-piedras.svg",
+      "logo": "assets/brands/fasano-las-piedras.png",
       "available": false,
       "categories": []
     },
     {
       "id": "fasano-sardegna",
       "name": "Fasano Sardegna",
-      "logo": "assets/brands/fasano-sardegna.svg",
+      "logo": "assets/brands/fasano-sardegna.png",
       "available": true,
       "categories": [
         {
@@ -447,7 +447,7 @@
     {
       "id": "boa-vista-village",
       "name": "Boa Vista Village",
-      "logo": "assets/brands/boa-vista-village.svg",
+      "logo": "assets/brands/boa-vista-village.png",
       "available": true,
       "categories": [
         {
@@ -481,7 +481,7 @@
     {
       "id": "residencia-alemanha",
       "name": "Residência Alemanha",
-      "logo": "assets/brands/residencia-alemanha.svg",
+      "logo": "assets/brands/residencia-alemanha.png",
       "available": true,
       "categories": [
         {
@@ -526,14 +526,14 @@
       "id": "clubs",
       "name": "JHSF Clubs",
       "menuTitle": "JHSF Clubs",
-      "logo": "assets/brands/clubs.svg",
+      "logo": "assets/brands/clubs.png",
       "available": true,
       "type": "hub",
       "subBrands": [
         {
           "id": "sp-surf-club",
           "name": "São Paulo Surf Club",
-          "logo": "assets/brands/sp-surf-club.svg",
+          "logo": "assets/brands/sp-surf-club.png",
           "available": true,
           "categories": [
             {
@@ -556,7 +556,7 @@
         {
           "id": "fasano-tennis-club",
           "name": "Fasano Tennis Club",
-          "logo": "assets/brands/fasano-tennis-club.svg",
+          "logo": "assets/brands/fasano-tennis-club.png",
           "available": true,
           "categories": [
             {

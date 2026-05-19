@@ -24,8 +24,8 @@
 
 :root {
   /* ───── JHSF surface palette (v2 storyboard) ─────────────────── */
-  --jhsf-mocha:        #89744B;   /* primary screen ground          */
-  --jhsf-mocha-deep:   #6E5D3B;   /* pressed / recessed mocha       */
+  --jhsf-mocha:        #927547;   /* primary screen ground          */
+  --jhsf-mocha-deep:   #76603C;   /* pressed / recessed mocha       */
   --jhsf-cream:        #EDE8D5;   /* content panels                 */
   --jhsf-cream-light:  #F4EFDC;   /* text / outline on mocha        */
   --jhsf-black:        #000000;   /* media placeholders             */
@@ -43,24 +43,24 @@
   --jhsf-line-soft:    rgba(237, 232, 213, 0.28);  /* faint separators      */
   --jhsf-line-dark:    rgba(137, 116, 75, 0.45);   /* separators on cream   */
 
-  /* ───── Typography (maps onto AB families) ───────────────────── */
-  --jhsf-font-display: var(--ab-font-sans);   /* Neue Haas Grotesk Display */
-  --jhsf-font-label:   var(--ab-font-mono);   /* Calling Code              */
+  /* ───── Typography — Berthold Akzidenz Grotesk (project-local) ── */
+  --jhsf-font-display: 'Akzidenz Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --jhsf-font-label:   'Akzidenz Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  --jhsf-w-xthin:  200;
+  --jhsf-w-xthin:  300;   /* mapped to Akzidenz Light                    */
   --jhsf-w-thin:   300;
   --jhsf-w-regular:400;
 
-  --jhsf-track-display: -0.03em;   /* AB display tracking            */
-  --jhsf-track-label:    0.18em;   /* mono caps labels              */
-  --jhsf-track-label-lg: 0.30em;   /* spaced wordmark-style labels  */
+  --jhsf-track-display: 0;          /* Akzidenz display tracking          */
+  --jhsf-track-label:    0.22em;    /* sans caps labels (wider than AB)   */
+  --jhsf-track-label-lg: 0.32em;    /* spaced wordmark-style labels       */
 
   /* ───── Totem geometry — fixed 1920 × 1080 landscape ─────────── */
   --jhsf-stage-w:   1920px;
   --jhsf-stage-h:   1080px;
   --jhsf-header-h:  64px;
-  --jhsf-rule-h:    44px;
-  --jhsf-pad:       48px;          /* page margin (~2.5% — kiosk reads tight) */
+  --jhsf-rule-h:    100px;         /* footer area — voltar a ~30px da borda */
+  --jhsf-pad:       64px;          /* page margin */
 
   /* ───── Motion (mirrors AB; named locally for the app) ───────── */
   --jhsf-ease:      var(--ab-ease, cubic-bezier(0.22, 1, 0.36, 1));
