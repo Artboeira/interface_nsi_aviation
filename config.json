@@ -1,0 +1,676 @@
+{
+  "idleTimeoutMs": 420000,
+  "brands": [
+    {
+      "id": "estates",
+      "name": "Boa Vista Estates",
+      "logo": "assets/brands/estates.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "fotos",
+          "label": "Fotos",
+          "icon": "camera",
+          "type": "gallery",
+          "assets": [
+            "assets/content/estates/fotos/01.png",
+            "assets/content/estates/fotos/02.png",
+            "assets/content/estates/fotos/03.png",
+            "assets/content/estates/fotos/04.png",
+            "assets/content/estates/fotos/05.png",
+            "assets/content/estates/fotos/06.png",
+            "assets/content/estates/fotos/07.png",
+            "assets/content/estates/fotos/08.png",
+            "assets/content/estates/fotos/09.png"
+          ]
+        },
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/estates/master-plan/01.png",
+            "assets/content/estates/master-plan/02.png",
+            "assets/content/estates/master-plan/03.png",
+            "assets/content/estates/master-plan/04.png",
+            "assets/content/estates/master-plan/05.png",
+            "assets/content/estates/master-plan/06.png",
+            "assets/content/estates/master-plan/07.png",
+            "assets/content/estates/master-plan/08.png",
+            "assets/content/estates/master-plan/09.png",
+            "assets/content/estates/master-plan/10.png",
+            "assets/content/estates/master-plan/11.png",
+            "assets/content/estates/master-plan/12.png",
+            "assets/content/estates/master-plan/13.png",
+            "assets/content/estates/master-plan/14.png",
+            "assets/content/estates/master-plan/15.png",
+            "assets/content/estates/master-plan/16.png",
+            "assets/content/estates/master-plan/17.png"
+          ]
+        },
+        {
+          "id": "perspectivas",
+          "label": "Perspectivas",
+          "icon": "cube",
+          "type": "submenu",
+          "items": [
+            {
+              "id": "centro-equestre",
+              "label": "Centro Equestre",
+              "type": "gallery",
+              "assets": [
+                "assets/content/estates/perspectivas/centro-equestre/01.png",
+                "assets/content/estates/perspectivas/centro-equestre/02.png",
+                "assets/content/estates/perspectivas/centro-equestre/03.png"
+              ]
+            },
+            {
+              "id": "fazendinha",
+              "label": "Fazendinha",
+              "type": "gallery",
+              "assets": [
+                "assets/content/estates/perspectivas/fazendinha/01.png",
+                "assets/content/estates/perspectivas/fazendinha/02.png"
+              ]
+            },
+            {
+              "id": "country-club",
+              "label": "Country Club",
+              "type": "gallery",
+              "assets": [
+                "assets/content/estates/perspectivas/country-club/01.png",
+                "assets/content/estates/perspectivas/country-club/02.png",
+                "assets/content/estates/perspectivas/country-club/03.png",
+                "assets/content/estates/perspectivas/country-club/04.png",
+                "assets/content/estates/perspectivas/country-club/05.png"
+              ]
+            },
+            {
+              "id": "kids",
+              "label": "Kids",
+              "type": "gallery",
+              "assets": [
+                "assets/content/estates/perspectivas/kids/01.png"
+              ]
+            },
+            {
+              "id": "spa",
+              "label": "Spa",
+              "type": "gallery",
+              "assets": [
+                "assets/content/estates/perspectivas/spa/01.png"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "santa-helena",
+      "name": "Fazenda Santa Helena",
+      "logo": "assets/brands/santa-helena.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/santa-helena/master-plan/01.png"
+          ]
+        },
+        {
+          "id": "perspectivas",
+          "label": "Perspectivas",
+          "icon": "cube",
+          "type": "submenu",
+          "items": [
+            {
+              "id": "centro-equestre",
+              "label": "Centro Equestre",
+              "type": "gallery",
+              "assets": [
+                "assets/content/santa-helena/perspectivas/centro-equestre/01.png",
+                "assets/content/santa-helena/perspectivas/centro-equestre/02.png"
+              ]
+            },
+            {
+              "id": "fazendinha",
+              "label": "Fazendinha",
+              "type": "gallery",
+              "assets": [
+                "assets/content/santa-helena/perspectivas/fazendinha/01.png",
+                "assets/content/santa-helena/perspectivas/fazendinha/02.png"
+              ]
+            },
+            {
+              "id": "country-club",
+              "label": "Santa Helena Country Club",
+              "type": "gallery",
+              "assets": [
+                "assets/content/santa-helena/perspectivas/country-club/01.png",
+                "assets/content/santa-helena/perspectivas/country-club/02.png",
+                "assets/content/santa-helena/perspectivas/country-club/03.png"
+              ]
+            },
+            {
+              "id": "villa",
+              "label": "Villa Santa Helena",
+              "type": "gallery",
+              "assets": [
+                "assets/content/santa-helena/perspectivas/villa/01.png",
+                "assets/content/santa-helena/perspectivas/villa/02.png",
+                "assets/content/santa-helena/perspectivas/villa/03.png",
+                "assets/content/santa-helena/perspectivas/villa/04.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plantas",
+          "label": "Plantas",
+          "icon": "plan",
+          "type": "gallery",
+          "assets": [
+            "assets/content/santa-helena/plantas/01.png",
+            "assets/content/santa-helena/plantas/02.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reserva-cidade-jardim",
+      "name": "Reserva Cidade Jardim",
+      "logo": "assets/brands/reserva-cidade-jardim.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "amenities",
+          "label": "Amenities",
+          "icon": "glass",
+          "type": "gallery",
+          "assets": [
+            "assets/content/reserva-cidade-jardim/amenities/01.png",
+            "assets/content/reserva-cidade-jardim/amenities/02.png",
+            "assets/content/reserva-cidade-jardim/amenities/03.png",
+            "assets/content/reserva-cidade-jardim/amenities/04.png",
+            "assets/content/reserva-cidade-jardim/amenities/05.png",
+            "assets/content/reserva-cidade-jardim/amenities/06.png",
+            "assets/content/reserva-cidade-jardim/amenities/07.png",
+            "assets/content/reserva-cidade-jardim/amenities/08.png",
+            "assets/content/reserva-cidade-jardim/amenities/09.png",
+            "assets/content/reserva-cidade-jardim/amenities/10.png",
+            "assets/content/reserva-cidade-jardim/amenities/11.png"
+          ]
+        },
+        {
+          "id": "fotos",
+          "label": "Fotos",
+          "icon": "camera",
+          "type": "gallery",
+          "assets": [
+            "assets/content/reserva-cidade-jardim/fotos/01.png",
+            "assets/content/reserva-cidade-jardim/fotos/02.png",
+            "assets/content/reserva-cidade-jardim/fotos/03.png",
+            "assets/content/reserva-cidade-jardim/fotos/04.png"
+          ]
+        },
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/reserva-cidade-jardim/master-plan/01.png"
+          ]
+        },
+        {
+          "id": "plantas",
+          "label": "Plantas",
+          "icon": "plan",
+          "type": "submenu",
+          "items": [
+            {
+              "id": "amenities",
+              "label": "Amenities",
+              "type": "gallery",
+              "assets": [
+                "assets/content/reserva-cidade-jardim/plantas/amenities/01.png",
+                "assets/content/reserva-cidade-jardim/plantas/amenities/02.png",
+                "assets/content/reserva-cidade-jardim/plantas/amenities/03.png",
+                "assets/content/reserva-cidade-jardim/plantas/amenities/04.png",
+                "assets/content/reserva-cidade-jardim/plantas/amenities/05.png",
+                "assets/content/reserva-cidade-jardim/plantas/amenities/06.png"
+              ]
+            },
+            {
+              "id": "t01",
+              "label": "T01",
+              "type": "gallery",
+              "assets": [
+                "assets/content/reserva-cidade-jardim/plantas/t01/01.png",
+                "assets/content/reserva-cidade-jardim/plantas/t01/02.png",
+                "assets/content/reserva-cidade-jardim/plantas/t01/03.png",
+                "assets/content/reserva-cidade-jardim/plantas/t01/04.png",
+                "assets/content/reserva-cidade-jardim/plantas/t01/05.png"
+              ]
+            },
+            {
+              "id": "t05",
+              "label": "T05",
+              "type": "gallery",
+              "assets": [
+                "assets/content/reserva-cidade-jardim/plantas/t05/01.png",
+                "assets/content/reserva-cidade-jardim/plantas/t05/02.png",
+                "assets/content/reserva-cidade-jardim/plantas/t05/03.png",
+                "assets/content/reserva-cidade-jardim/plantas/t05/04.png",
+                "assets/content/reserva-cidade-jardim/plantas/t05/05.png",
+                "assets/content/reserva-cidade-jardim/plantas/t05/06.png"
+              ]
+            },
+            {
+              "id": "t10",
+              "label": "T10",
+              "type": "gallery",
+              "assets": [
+                "assets/content/reserva-cidade-jardim/plantas/t10/01.png",
+                "assets/content/reserva-cidade-jardim/plantas/t10/02.png",
+                "assets/content/reserva-cidade-jardim/plantas/t10/03.png",
+                "assets/content/reserva-cidade-jardim/plantas/t10/04.png",
+                "assets/content/reserva-cidade-jardim/plantas/t10/05.png",
+                "assets/content/reserva-cidade-jardim/plantas/t10/06.png"
+              ]
+            },
+            {
+              "id": "t50",
+              "label": "T50",
+              "type": "gallery",
+              "assets": [
+                "assets/content/reserva-cidade-jardim/plantas/t50/01.png",
+                "assets/content/reserva-cidade-jardim/plantas/t50/02.png",
+                "assets/content/reserva-cidade-jardim/plantas/t50/03.png",
+                "assets/content/reserva-cidade-jardim/plantas/t50/04.png",
+                "assets/content/reserva-cidade-jardim/plantas/t50/05.png"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surf-club-residences",
+      "name": "SP Surf Club Residences",
+      "logo": "assets/brands/surf-club-residences.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "amenities",
+          "label": "Amenities",
+          "icon": "glass",
+          "type": "gallery",
+          "assets": [
+            "assets/content/surf-club-residences/amenities/01.png",
+            "assets/content/surf-club-residences/amenities/02.png",
+            "assets/content/surf-club-residences/amenities/03.png",
+            "assets/content/surf-club-residences/amenities/04.png",
+            "assets/content/surf-club-residences/amenities/05.png",
+            "assets/content/surf-club-residences/amenities/06.png",
+            "assets/content/surf-club-residences/amenities/07.png",
+            "assets/content/surf-club-residences/amenities/08.png",
+            "assets/content/surf-club-residences/amenities/09.png",
+            "assets/content/surf-club-residences/amenities/10.png",
+            "assets/content/surf-club-residences/amenities/11.png"
+          ]
+        },
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/surf-club-residences/master-plan/01.png",
+            "assets/content/surf-club-residences/master-plan/02.png",
+            "assets/content/surf-club-residences/master-plan/03.png",
+            "assets/content/surf-club-residences/master-plan/04.png"
+          ]
+        },
+        {
+          "id": "perspectivas",
+          "label": "Perspectivas",
+          "icon": "cube",
+          "type": "gallery",
+          "assets": [
+            "assets/content/surf-club-residences/perspectivas/01.png",
+            "assets/content/surf-club-residences/perspectivas/02.png",
+            "assets/content/surf-club-residences/perspectivas/03.png",
+            "assets/content/surf-club-residences/perspectivas/04.png",
+            "assets/content/surf-club-residences/perspectivas/05.png",
+            "assets/content/surf-club-residences/perspectivas/06.png"
+          ]
+        },
+        {
+          "id": "plantas",
+          "label": "Plantas",
+          "icon": "plan",
+          "type": "submenu",
+          "items": [
+            {
+              "id": "r00",
+              "label": "R00",
+              "type": "gallery",
+              "assets": [
+                "assets/content/surf-club-residences/plantas/r00/01.png",
+                "assets/content/surf-club-residences/plantas/r00/02.png",
+                "assets/content/surf-club-residences/plantas/r00/03.png"
+              ]
+            },
+            {
+              "id": "r01",
+              "label": "R01",
+              "type": "gallery",
+              "assets": [
+                "assets/content/surf-club-residences/plantas/r01/01.png",
+                "assets/content/surf-club-residences/plantas/r01/02.png",
+                "assets/content/surf-club-residences/plantas/r01/03.png",
+                "assets/content/surf-club-residences/plantas/r01/04.png",
+                "assets/content/surf-club-residences/plantas/r01/05.png"
+              ]
+            },
+            {
+              "id": "r05",
+              "label": "R05",
+              "type": "gallery",
+              "assets": [
+                "assets/content/surf-club-residences/plantas/r05/01.png",
+                "assets/content/surf-club-residences/plantas/r05/02.png"
+              ]
+            },
+            {
+              "id": "r06",
+              "label": "R06",
+              "type": "gallery",
+              "assets": [
+                "assets/content/surf-club-residences/plantas/r06/01.png"
+              ]
+            },
+            {
+              "id": "torres",
+              "label": "Torres",
+              "type": "gallery",
+              "assets": [
+                "assets/content/surf-club-residences/plantas/torres/01.png",
+                "assets/content/surf-club-residences/plantas/torres/02.png",
+                "assets/content/surf-club-residences/plantas/torres/03.png"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fasano-las-piedras",
+      "name": "Fasano Las Piedras",
+      "logo": "assets/brands/fasano-las-piedras.svg",
+      "available": false,
+      "categories": []
+    },
+    {
+      "id": "fasano-sardegna",
+      "name": "Fasano Sardegna",
+      "logo": "assets/brands/fasano-sardegna.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "fotos",
+          "label": "Fotos",
+          "icon": "camera",
+          "type": "gallery",
+          "assets": [
+            "assets/content/fasano-sardegna/fotos/01.png",
+            "assets/content/fasano-sardegna/fotos/02.png",
+            "assets/content/fasano-sardegna/fotos/03.png"
+          ]
+        },
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/fasano-sardegna/master-plan/01.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boa-vista-village",
+      "name": "Boa Vista Village",
+      "logo": "assets/brands/boa-vista-village.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "fotos",
+          "label": "Fotos",
+          "icon": "camera",
+          "type": "gallery",
+          "assets": [
+            "assets/content/boa-vista-village/fotos/01.png",
+            "assets/content/boa-vista-village/fotos/02.png",
+            "assets/content/boa-vista-village/fotos/03.png",
+            "assets/content/boa-vista-village/fotos/04.png",
+            "assets/content/boa-vista-village/fotos/05.png",
+            "assets/content/boa-vista-village/fotos/06.png",
+            "assets/content/boa-vista-village/fotos/07.png",
+            "assets/content/boa-vista-village/fotos/08.png",
+            "assets/content/boa-vista-village/fotos/09.png"
+          ]
+        },
+        {
+          "id": "master-plan",
+          "label": "Master Plan",
+          "icon": "chart",
+          "type": "gallery",
+          "assets": [
+            "assets/content/boa-vista-village/master-plan/01.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "residencia-alemanha",
+      "name": "Residência Alemanha",
+      "logo": "assets/brands/residencia-alemanha.svg",
+      "available": true,
+      "categories": [
+        {
+          "id": "perspectivas",
+          "label": "Perspectivas",
+          "icon": "cube",
+          "type": "gallery",
+          "assets": [
+            "assets/content/residencia-alemanha/perspectivas/01.png",
+            "assets/content/residencia-alemanha/perspectivas/02.png",
+            "assets/content/residencia-alemanha/perspectivas/03.png",
+            "assets/content/residencia-alemanha/perspectivas/04.png",
+            "assets/content/residencia-alemanha/perspectivas/05.png",
+            "assets/content/residencia-alemanha/perspectivas/06.png",
+            "assets/content/residencia-alemanha/perspectivas/07.png",
+            "assets/content/residencia-alemanha/perspectivas/08.png",
+            "assets/content/residencia-alemanha/perspectivas/09.png",
+            "assets/content/residencia-alemanha/perspectivas/10.png",
+            "assets/content/residencia-alemanha/perspectivas/11.png",
+            "assets/content/residencia-alemanha/perspectivas/12.png",
+            "assets/content/residencia-alemanha/perspectivas/13.png",
+            "assets/content/residencia-alemanha/perspectivas/14.png",
+            "assets/content/residencia-alemanha/perspectivas/15.png",
+            "assets/content/residencia-alemanha/perspectivas/16.png",
+            "assets/content/residencia-alemanha/perspectivas/17.png"
+          ]
+        },
+        {
+          "id": "plantas",
+          "label": "Plantas",
+          "icon": "plan",
+          "type": "gallery",
+          "assets": [
+            "assets/content/residencia-alemanha/plantas/01.png",
+            "assets/content/residencia-alemanha/plantas/02.png",
+            "assets/content/residencia-alemanha/plantas/03.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clubs",
+      "name": "JHSF Clubs",
+      "menuTitle": "JHSF Clubs",
+      "logo": "assets/brands/clubs.svg",
+      "available": true,
+      "type": "hub",
+      "subBrands": [
+        {
+          "id": "sp-surf-club",
+          "name": "São Paulo Surf Club",
+          "logo": "assets/brands/sp-surf-club.svg",
+          "available": true,
+          "categories": [
+            {
+              "id": "fotos",
+              "label": "Fotos",
+              "icon": "camera",
+              "type": "gallery",
+              "assets": [
+                "assets/content/clubs/sp-surf-club/fotos/01.png",
+                "assets/content/clubs/sp-surf-club/fotos/02.png",
+                "assets/content/clubs/sp-surf-club/fotos/03.png",
+                "assets/content/clubs/sp-surf-club/fotos/04.png",
+                "assets/content/clubs/sp-surf-club/fotos/05.png",
+                "assets/content/clubs/sp-surf-club/fotos/06.png",
+                "assets/content/clubs/sp-surf-club/fotos/07.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fasano-tennis-club",
+          "name": "Fasano Tennis Club",
+          "logo": "assets/brands/fasano-tennis-club.svg",
+          "available": true,
+          "categories": [
+            {
+              "id": "amenities",
+              "label": "Amenities",
+              "icon": "glass",
+              "type": "gallery",
+              "assets": [
+                "assets/content/clubs/fasano-tennis-club/amenities/01.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/02.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/03.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/04.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/05.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/06.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/07.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/08.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/09.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/10.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/11.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/12.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/13.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/14.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/15.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/16.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/17.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/18.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/19.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/20.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/21.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/22.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/23.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/24.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/25.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/26.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/27.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/28.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/29.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/30.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/31.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/32.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/33.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/34.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/35.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/36.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/37.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/38.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/39.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/40.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/41.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/42.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/43.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/44.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/45.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/46.png",
+                "assets/content/clubs/fasano-tennis-club/amenities/47.png"
+              ]
+            },
+            {
+              "id": "fotos",
+              "label": "Fotos",
+              "icon": "camera",
+              "type": "submenu",
+              "items": [
+                {
+                  "id": "interno",
+                  "label": "Interno",
+                  "type": "gallery",
+                  "assets": [
+                    "assets/content/clubs/fasano-tennis-club/fotos/interno/01.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/interno/02.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/interno/03.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/interno/04.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/interno/05.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/interno/06.png"
+                  ]
+                },
+                {
+                  "id": "externo",
+                  "label": "Externo",
+                  "type": "gallery",
+                  "assets": [
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/01.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/02.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/03.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/04.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/05.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/06.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/07.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/08.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/09.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/10.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/11.png",
+                    "assets/content/clubs/fasano-tennis-club/fotos/externo/12.png"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "planta",
+              "label": "Planta",
+              "icon": "plan",
+              "type": "gallery",
+              "assets": [
+                "assets/content/clubs/fasano-tennis-club/planta/01.png",
+                "assets/content/clubs/fasano-tennis-club/planta/02.png",
+                "assets/content/clubs/fasano-tennis-club/planta/03.png",
+                "assets/content/clubs/fasano-tennis-club/planta/04.png",
+                "assets/content/clubs/fasano-tennis-club/planta/05.png",
+                "assets/content/clubs/fasano-tennis-club/planta/06.png"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

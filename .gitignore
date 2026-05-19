@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vs/
+
+# Logs e env
+*.log
+.env
+.env.local
+.env.*.local
+
+# Perfil isolado do Chrome kiosk (criado em %TEMP% — só listado aqui caso
+# alguém aponte --user-data-dir pra dentro do repo durante debug)
+jhsf-kiosk-profile/
+
+# Vídeos pesados — descomente se NÃO for usar git LFS. Mantém a pasta via
+# videos/.gitkeep e sincroniza os .mp4 pro notebook do show por outra via
+# (rsync / pendrive / Drive).
+# videos/*.mp4
+# videos/*.mov
+# videos/*.webm

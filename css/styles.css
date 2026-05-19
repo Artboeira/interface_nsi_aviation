@@ -1,0 +1,533 @@
+/* ─────────────────────────────────────────────────────────────────
+   JHSF Aviation Show 2026 — layout & components (v2)
+
+   Vanilla CSS, no build step. Reads only `var(--jhsf-*)` / `var(--ab-*)`
+   tokens; no inline hex. Each screen owns its own chrome (header,
+   hairlines, voltar); there is no global header/footer.
+   ─────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: var(--jhsf-black);
+  overflow: hidden;
+  font-family: var(--jhsf-font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* totem is tap-only — kill text selection, callouts, tap highlight */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img, svg { display: block; }
+
+[data-action]:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body[data-kiosk] { cursor: none; }
+body[data-kiosk] * { cursor: none !important; }
+
+/* ═══ Stage: fixed 1920×1080 canvas, letterboxed on other screens ═══ */
+#stage-frame {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jhsf-black);
+}
+
+.screen-root {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--jhsf-stage-w);
+  height: var(--jhsf-stage-h);
+  background: var(--jhsf-bg);
+  overflow: hidden;
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: center center;
+}
+
+/* ═══ Screen container — full-bleed, cross-dissolve transition ════ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--jhsf-fade) var(--jhsf-ease);
+}
+.screen.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.screen.is-leaving { opacity: 0; }
+
+/* ═══ Shared components ═════════════════════════════════════════════
+   Footer hairline with action box anchored to the right (or centered).
+   Used by every screen.
+   ════════════════════════════════════════════════════════════════ */
+.footer-rule {
+  position: relative;
+  height: var(--jhsf-rule-h);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--jhsf-pad);
+  z-index: 50;
+}
+.footer-rule__line {
+  position: absolute;
+  left: var(--jhsf-pad);
+  right: var(--jhsf-pad);
+  top: 50%;
+  height: 1px;
+  background: var(--jhsf-line);
+  pointer-events: none;
+}
+.footer-rule--on-cream .footer-rule__line { background: var(--jhsf-line-dark); }
+
+/* Default action box → bottom-right corner; --center variant → center. */
+.footer-rule {
+  justify-content: flex-end;
+}
+.footer-rule--center {
+  justify-content: center;
+}
+
+/* ── Action box (VOLTAR / INÍCIO) — embedded into the footer hairline */
+.action-box {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 30px;
+  padding: 0 18px;
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  transition: opacity var(--jhsf-press) var(--jhsf-ease),
+              transform var(--jhsf-press) var(--jhsf-ease);
+}
+.action-box--on-mocha { color: var(--jhsf-on-mocha);  background: var(--jhsf-mocha); }
+.action-box--on-cream { color: var(--jhsf-on-cream);  background: var(--jhsf-cream); }
+.action-box:active { opacity: 0.7; transform: scale(0.97); }
+
+/* ── Category header bar (`| CATEGORIA`) at top of split-main */
+.cat-header {
+  flex: 0 0 auto;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--jhsf-pad);
+  background: var(--jhsf-mocha);
+  color: var(--jhsf-on-mocha);
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+}
+.cat-header__pipe  { opacity: 0.85; font-weight: var(--jhsf-w-regular); }
+.cat-header__label { opacity: 0.95; }
+
+/* ── Split layout (brand-home / submenu / gallery) — 25/75 mocha+cream */
+.split-rail {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 25%;
+  background: var(--jhsf-mocha);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+}
+.split-rail__logo {
+  width: 100%;
+  max-width: 280px;
+  color: var(--jhsf-on-mocha);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.split-rail__logo svg { width: 100%; height: auto; }
+
+.split-main {
+  position: absolute;
+  left: 25%; right: 0; top: 0; bottom: 0;
+  background: var(--jhsf-panel);
+  display: flex;
+  flex-direction: column;
+  color: var(--jhsf-on-cream);
+}
+
+.split-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  text-transform: uppercase;
+  color: var(--jhsf-on-cream);
+  opacity: 0.55;
+}
+
+/* ═══ splash ═════════════════════════════════════════════════════ */
+.screen--splash {
+  background: var(--jhsf-mocha);
+  color: var(--jhsf-on-mocha);
+  align-items: center;
+  justify-content: center;
+}
+.splash__wordmark {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--jhsf-font-display);
+  font-weight: 800;
+  font-size: 220px;
+  letter-spacing: 0;
+  color: var(--jhsf-cream);
+}
+
+/* ═══ main-menu ═══════════════════════════════════════════════════
+   Top "JHSF" wordmark + horizontal hairline rule.
+   Body: two rows of brand logos separated by vertical hairlines.
+   ════════════════════════════════════════════════════════════════ */
+.screen--main {
+  background: var(--jhsf-mocha);
+  color: var(--jhsf-on-mocha);
+}
+.menu-header {
+  flex: 0 0 auto;
+  padding-top: 56px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.menu-header__wordmark {
+  font-family: var(--jhsf-font-display);
+  font-weight: 800;
+  font-size: 56px;
+  letter-spacing: 0;
+  color: var(--jhsf-cream);
+}
+.menu-header__rule {
+  width: calc(100% - var(--jhsf-pad) * 2);
+  height: 1px;
+  background: var(--jhsf-line);
+}
+
+.brand-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 80px;
+  padding: 0 var(--jhsf-pad) 32px;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.brand-row__sep {
+  width: 1px;
+  height: 84px;
+  background: var(--jhsf-line-soft);
+  flex: 0 0 auto;
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  height: 110px;
+  padding: 0 12px;
+  color: var(--jhsf-on-mocha);
+  transition: opacity var(--jhsf-press) var(--jhsf-ease),
+              transform var(--jhsf-press) var(--jhsf-ease);
+}
+.brand-logo.is-available { cursor: pointer; }
+.brand-logo.is-available:active { opacity: 0.7; transform: scale(0.97); }
+.brand-logo.is-unavailable { opacity: 0.35; }
+.brand-logo__mark {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-logo__mark svg { width: 100%; height: auto; max-height: 110px; }
+
+/* ═══ clubs-hub ═══════════════════════════════════════════════════
+   Top: JHSF CLUBS wordmark/logo + hairline.
+   Body: 2 club logos centered, hairline-separated.
+   ════════════════════════════════════════════════════════════════ */
+.screen--clubs-hub {
+  background: var(--jhsf-mocha);
+  color: var(--jhsf-on-mocha);
+}
+.clubs-hub__top {
+  flex: 0 0 auto;
+  padding-top: 64px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.clubs-hub__wordmark {
+  width: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jhsf-cream);
+}
+.clubs-hub__wordmark svg { width: 100%; height: auto; }
+.clubs-hub__rule {
+  width: calc(100% - var(--jhsf-pad) * 2);
+  height: 1px;
+  background: var(--jhsf-line);
+}
+.club-hub__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 0 var(--jhsf-pad);
+}
+.club-hub__sep {
+  width: 1px;
+  height: 120px;
+  background: var(--jhsf-line-soft);
+  flex: 0 0 auto;
+}
+.club-hub__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  height: 200px;
+  color: var(--jhsf-on-mocha);
+  cursor: pointer;
+  transition: opacity var(--jhsf-press) var(--jhsf-ease),
+              transform var(--jhsf-press) var(--jhsf-ease);
+}
+.club-hub__logo:active { opacity: 0.7; transform: scale(0.97); }
+.club-hub__mark { width: 100%; display: flex; align-items: center; justify-content: center; }
+.club-hub__mark svg { width: 100%; height: auto; max-height: 200px; }
+
+/* ═══ brand-home ═══════════════════════════════════════════════════
+   Split 25/75 with brand logo on the rail and a horizontal row of
+   category icon-tiles (square outline + icon + caps label) on cream.
+   ════════════════════════════════════════════════════════════════ */
+.screen--brand-home {
+  background: var(--jhsf-panel);
+}
+.brand-home__cats {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 0 64px;
+}
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 4px;
+  color: var(--jhsf-on-cream);
+  transition: opacity var(--jhsf-press) var(--jhsf-ease),
+              transform var(--jhsf-press) var(--jhsf-ease);
+}
+.cat-tile:active { opacity: 0.7; transform: scale(0.97); }
+.cat-tile__icon {
+  width: 140px;
+  height: 140px;
+  border: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jhsf-on-cream);
+}
+.cat-tile__icon svg {
+  width: 64px;
+  height: 64px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+.cat-tile__label {
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  text-transform: uppercase;
+  color: var(--jhsf-on-cream);
+}
+
+.brand-home__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  text-transform: uppercase;
+  color: var(--jhsf-on-cream);
+  opacity: 0.55;
+}
+
+/* ═══ submenu — pílulas em grid 2×2 (ou 2×2 + 1) ════════════════════ */
+.pill-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 48px;
+  align-content: center;
+  justify-items: stretch;
+  padding: 24px 64px;
+}
+/* 5 items → 2×2 + 1 centered below (spans both cols, half width) */
+.pill-grid--five .pill-tile:nth-child(5) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 50%;
+  min-width: 280px;
+}
+.pill-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 24px;
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  text-transform: uppercase;
+  color: var(--jhsf-on-cream);
+  border: 1px solid currentColor;
+  transition: opacity var(--jhsf-press) var(--jhsf-ease),
+              transform var(--jhsf-press) var(--jhsf-ease);
+}
+.pill-tile:active { opacity: 0.7; transform: scale(0.99); }
+
+/* ═══ gallery — caixa preta central + chevrons circulares ═══════════ */
+.media-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 32px;
+}
+.media-frame {
+  position: relative;
+  flex: 1;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 620px;
+  background: var(--jhsf-media-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.media-frame__stage {
+  position: absolute;
+  inset: 0;
+}
+.media-frame__slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 200ms var(--jhsf-ease);
+}
+.media-frame__slot.is-active { opacity: 1; }
+.media-frame__slot.is-leaving { opacity: 0; }
+.media-frame__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  width: auto;
+  height: auto;
+}
+
+.media-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--jhsf-on-black);
+}
+.media-placeholder__mark {
+  font-family: var(--jhsf-font-display);
+  font-weight: var(--jhsf-w-xthin);
+  font-size: 56px;
+  letter-spacing: var(--jhsf-track-display);
+  opacity: 0.45;
+}
+.media-placeholder__label {
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Chevron circles flanking the media frame */
+.media-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jhsf-on-cream);
+  padding: 8px;
+  transition: opacity var(--jhsf-press) var(--jhsf-ease),
+              transform var(--jhsf-press) var(--jhsf-ease);
+}
+.media-nav.is-hidden { visibility: hidden; }
+.media-nav:active { opacity: 0.6; transform: scale(0.93); }
+.chevron-circle { width: 44px; height: 44px; }
+.chevron-circle svg { width: 100%; height: 100%; }
+
+/* Counter row below the media (12 / 24) */
+.media-bottom {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--jhsf-pad) 12px;
+  min-height: 24px;
+}
+.media-counter {
+  font-family: var(--jhsf-font-label);
+  font-size: 11px;
+  letter-spacing: var(--jhsf-track-label);
+  color: var(--jhsf-on-cream);
+  opacity: 0.65;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>JHSF Aviation Show 2026</title>
+
+  <!-- Tokens: Estúdio AB design system (copied, not re-typed) -->
+  <link rel="stylesheet" href="css/colors_and_type.css" />
+  <!-- Theme layer: JHSF mocha / cream surface palette over the AB system -->
+  <link rel="stylesheet" href="css/theme-jhsf.css" />
+  <!-- App layout & components -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- The stage is a fixed 1920×1080 canvas; #stage-frame letterboxes /
+       scales it down on non-totem screens for local development.
+       Each screen builds its own chrome (header, hairlines, voltar);
+       there is no global header/footer in v2. -->
+  <div id="stage-frame">
+    <main class="screen-root" id="screen-root"></main>
+  </div>
+
+  <!-- Load order matters: each file augments the global JHSF namespace. -->
+  <script src="js/utils.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

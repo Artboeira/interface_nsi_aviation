@@ -1,0 +1,69 @@
+/* ─────────────────────────────────────────────────────────────────
+   JHSF Aviation Show 2026 — theme layer
+
+   This file sits on top of the Estúdio AB design tokens
+   (`colors_and_type.css`). The studio's *craft* is preserved —
+   Neue Haas Grotesk Display Thin for display, Calling Code for
+   mono labels, square corners, flat fills (no drop-shadow cards),
+   hairline rules with mono corner labels, restrained mechanical
+   motion, no emoji / frosted glass.
+
+   What changes is the *surface palette*: this is a client deliverable
+   for JHSF / NSI, so the screen grounds use JHSF's mocha / cream
+   instead of the AB bone / sage. Mocha and cream are both neutrals,
+   so the "accents isolated against a neutral" rule still holds.
+
+   ⚠ Substitution flags:
+   - The JHSF brand sans (a thin grotesk) has not been supplied yet.
+     Neue Haas Grotesk Display X-Thin / Thin (Linotype trial OTF, via
+     the AB system) stands in — visually very close. Swap when the
+     official family arrives, and license it before production.
+   - Mocha / cream hex are the official values supplied 2026-05-19
+     for the v2 storyboard.
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ───── JHSF surface palette (v2 storyboard) ─────────────────── */
+  --jhsf-mocha:        #89744B;   /* primary screen ground          */
+  --jhsf-mocha-deep:   #6E5D3B;   /* pressed / recessed mocha       */
+  --jhsf-cream:        #EDE8D5;   /* content panels                 */
+  --jhsf-cream-light:  #F4EFDC;   /* text / outline on mocha        */
+  --jhsf-black:        #000000;   /* media placeholders             */
+
+  /* ───── Semantic roles ───────────────────────────────────────── */
+  --jhsf-bg:           var(--jhsf-mocha);          /* default screen ground */
+  --jhsf-panel:        var(--jhsf-cream);          /* content panels        */
+  --jhsf-media-bg:     var(--jhsf-black);          /* image / video frame   */
+
+  --jhsf-on-mocha:     var(--jhsf-cream-light);    /* fg on mocha           */
+  --jhsf-on-cream:     var(--jhsf-mocha);          /* fg on cream           */
+  --jhsf-on-black:     var(--jhsf-cream-light);    /* fg on black           */
+
+  --jhsf-line:         rgba(237, 232, 213, 0.60);  /* separators on mocha   */
+  --jhsf-line-soft:    rgba(237, 232, 213, 0.28);  /* faint separators      */
+  --jhsf-line-dark:    rgba(137, 116, 75, 0.45);   /* separators on cream   */
+
+  /* ───── Typography (maps onto AB families) ───────────────────── */
+  --jhsf-font-display: var(--ab-font-sans);   /* Neue Haas Grotesk Display */
+  --jhsf-font-label:   var(--ab-font-mono);   /* Calling Code              */
+
+  --jhsf-w-xthin:  200;
+  --jhsf-w-thin:   300;
+  --jhsf-w-regular:400;
+
+  --jhsf-track-display: -0.03em;   /* AB display tracking            */
+  --jhsf-track-label:    0.18em;   /* mono caps labels              */
+  --jhsf-track-label-lg: 0.30em;   /* spaced wordmark-style labels  */
+
+  /* ───── Totem geometry — fixed 1920 × 1080 landscape ─────────── */
+  --jhsf-stage-w:   1920px;
+  --jhsf-stage-h:   1080px;
+  --jhsf-header-h:  64px;
+  --jhsf-rule-h:    44px;
+  --jhsf-pad:       48px;          /* page margin (~2.5% — kiosk reads tight) */
+
+  /* ───── Motion (mirrors AB; named locally for the app) ───────── */
+  --jhsf-ease:      var(--ab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --jhsf-fade:      300ms;         /* cross-dissolve between screens */
+  --jhsf-press:     140ms;
+}
